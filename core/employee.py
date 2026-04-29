@@ -12,7 +12,7 @@ def add_employee(emp_id, name, dept, desig, join_date, salary, status):
 
         if status not in VALID_STATUS:
             print("Invalid status. Use ACTIVE or INACTIVE.")
-            return
+            return False
 
         conn = get_connection()
         cur = conn.cursor()
@@ -25,6 +25,7 @@ def add_employee(emp_id, name, dept, desig, join_date, salary, status):
 
         conn.commit()
         print("Employee added successfully.")
+        return True
 
     except Exception as e:
         if conn:
@@ -92,7 +93,7 @@ def update_status(emp_id, status):
 
         if status not in VALID_STATUS:
             print("Invalid status. Use ACTIVE or INACTIVE.")
-            return
+            return False
 
         conn = get_connection()
         cur = conn.cursor()
@@ -104,10 +105,11 @@ def update_status(emp_id, status):
 
         if cur.rowcount == 0:
             print("No employee found with given ID.")
-            return
+            return False
 
         conn.commit()
         print("Status updated successfully.")
+        return True
 
     except Exception as e:
         if conn:

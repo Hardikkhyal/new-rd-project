@@ -1,10 +1,13 @@
 from core.db import get_connection
 
 def monthly_report(month, year):
-    conn = get_connection()
-    cur = conn.cursor()
+    conn = None
+    cur = None
 
     try:
+        conn = get_connection()
+        cur = conn.cursor()
+
         cur.execute("""
             SELECT emp_id, pay_month, pay_year, gross, deductions, net
             FROM payroll
@@ -16,21 +19,31 @@ def monthly_report(month, year):
 
         if not rows:
             print("No records found.")
-            return
+            return []
 
         for r in rows:
             print(f"Emp:{r[0]} | Month:{r[1]} | Year:{r[2]} | Net:{r[5]}")
+        return rows
+
+    except Exception as e:
+        print(f"Database Error: {e}")
+        raise
 
     finally:
-        cur.close()
-        conn.close()
+        if cur:
+            cur.close()
+        if conn:
+            conn.close()
 
 
 def salary_slip(emp_id, month, year):
-    conn = get_connection()
-    cur = conn.cursor()
+    conn = None
+    cur = None
 
     try:
+        conn = get_connection()
+        cur = conn.cursor()
+
         cur.execute("""
             SELECT emp_id, pay_month, pay_year, gross, deductions, net
             FROM payroll
@@ -41,19 +54,16 @@ def salary_slip(emp_id, month, year):
 
         if not row:
             print("No salary record found.")
-            return
+            return None
 
-        print(f"""
--------- SALARY SLIP --------
-Employee ID : {row[0]}
-Month       : {row[1]}
-Year        : {row[2]}
-Gross       : {row[3]}
-Deductions  : {row[4]}
-Net Salary  : {row[5]}
------------------------------
-""")
+        return row
+
+    except Exception as e:
+        print(f"Database Error: {e}")
+        raise
 
     finally:
-        cur.close()
-        conn.close()
+        if cur:
+            cur.close()
+        if conn:
+            conn.close()

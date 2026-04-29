@@ -29,9 +29,9 @@ def pause():
 
 while True:
     display_menu()
-    choice = input(" Select an option (0-7): ").strip()
-
     try:
+        choice = input(" Select an option (0-7): ").strip()
+
         if choice == "1":
             print("\n--- ADD NEW EMPLOYEE ---")
             emp_id = int(input("Emp ID: "))
@@ -43,7 +43,6 @@ while True:
             status = input("Status (e.g., ACTIVE): ")
             
             add_employee(emp_id, name, dept, desig, join_date, salary, status)
-            print("\n 6Employee added successfully!")
             pause()
 
         elif choice == "2":
@@ -56,7 +55,6 @@ while True:
             emp_id = int(input("Emp ID: "))
             status = input("New Status: ")
             update_status(emp_id, status)
-            print("\n Status updated successfully!")
             pause()
 
         elif choice == "4":
@@ -113,13 +111,13 @@ while True:
                     print("No payroll data found.")
                 else:
                     print(f"""
-            Employee ID : {row[0]}
-            Month       : {row[1]}
-            Year        : {row[2]}
-            Gross       : {row[3]}
-            Deductions  : {row[4]}
-            Net Salary  : {row[5]}
-    """)
+Employee ID : {row[0]}
+Month       : {row[1]}
+Year        : {row[2]}
+Gross       : {row[3]}
+Deductions  : {row[4]}
+Net Salary  : {row[5]}
+""")
 
             except Exception as e:
                 print(f"Error: {e}")
@@ -143,10 +141,28 @@ while True:
 
         elif choice == "7":
             print("\n--- SALARY SLIP ---")
-            emp_id = int(input("Emp ID: "))
-            month = int(input("Month (1-12): "))
-            year = int(input("Year (YYYY): "))
-            salary_slip(emp_id, month, year)
+            try:
+                emp_id = int(input("Emp ID: ").strip())
+                month = int(input("Month (1-12): ").strip())
+                year = int(input("Year (YYYY): ").strip())
+            except ValueError:
+                print("Invalid input.")
+                pause()
+                continue
+
+            row = salary_slip(emp_id, month, year)
+
+            if not row:
+                print("No salary record found.")
+            else:
+                print(f"""
+Employee ID : {row[0]}
+Month       : {row[1]}
+Year        : {row[2]}
+Gross       : {row[3]}
+Deductions  : {row[4]}
+Net Salary  : {row[5]}
+""")
             pause()
 
         elif choice == "0":
@@ -161,6 +177,9 @@ while True:
     except ValueError as e:
         print(f"\n Input Error: Invalid format entered. Please try again.")
         pause()
+    except EOFError:
+        print("\nInput ended. Exiting Employee Management System. Goodbye!\n")
+        break
     except Exception as e:
         print(f"\n An error occurred: {e}")
         pause()
